@@ -25,4 +25,4 @@ def health() -> dict[str, str]:
 
 @app.post("/query")
 def query(request: Query) -> EchoResponse:
-    return EchoResponse(reply=f"Ricevuto: {request.text}")
+    return EchoResponse(reply=f"Received: {request.text}")

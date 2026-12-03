@@ -1,10 +1,10 @@
 # Virtual Reality
 
-Il progetto usa Unreal Engine come interfaccia e un server Python sullo stesso PC. Questa base verifica lo scambio di testo via HTTP. Per ora `POST /query` restituisce il testo ricevuto con lo stato `echo`.
+Unreal Engine provides the interface and talks to a Python server on the same PC. The current prototype tests this connection over HTTP. `POST /query` echoes the submitted text and returns the status `echo`.
 
-## Avvio del server
+## Start the server
 
-Da PowerShell, nella cartella del progetto, esegui le prime due righe per preparare l'ambiente su un nuovo PC. Usa l'ultima per avviare il server.
+In PowerShell, open the repository root. Run the first two commands to set up the Python environment on a new PC. Run the last command to start the server.
 
 ```powershell
 py -3.10 -m venv .venv
@@ -12,26 +12,26 @@ py -3.10 -m venv .venv
 .\.venv\Scripts\python.exe -m uvicorn server.main:app --host 127.0.0.1 --port 8000
 ```
 
-Lascia il server aperto ed esegui la prova in un secondo terminale.
+Keep the server running and test it from a second terminal.
 
 ```powershell
 Invoke-RestMethod 'http://127.0.0.1:8000/health'
-Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8000/query' -ContentType 'application/json' -Body '{"text":"Ciao Unreal"}'
+Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8000/query' -ContentType 'application/json' -Body '{"text":"Hello Unreal"}'
 ```
 
-La seconda richiesta restituisce `{"status":"echo","reply":"Ricevuto: Ciao Unreal"}`. Il server rifiuta un testo vuoto, assente o non testuale con HTTP 422. La [documentazione interattiva dell'API](http://127.0.0.1:8000/docs) è disponibile quando il server è avviato.
+The second request returns `{"status":"echo","reply":"Received: Hello Unreal"}`. The server returns HTTP 422 if the text is blank, missing, or a value other than a string. See the [interactive API docs](http://127.0.0.1:8000/docs) while the server is running.
 
-## Prima prova in Unreal
+## Test the connection in Unreal
 
-1. Installa Unreal Engine 5.6 dal Launcher e Visual Studio 2022 con **Game development with C++**, MSVC v143 14.38 e Windows SDK 10.0.22621.0 o superiore. Per UE 5.6, Epic indica Visual Studio 17.8 o superiore e raccomanda 17.14. [Configurazione C++ per UE 5.6](https://dev.epicgames.com/documentation/en-us/unreal-engine/setting-up-visual-studio-development-environment-for-cplusplus-projects-in-unreal-engine?application_version=5.6)
-2. Apri `VRProject/VRProject.uproject` e compila il modulo se l'editor lo richiede.
-3. Apri o crea un livello. Nel suo Level Blueprint collega `Event BeginPlay` a `Send Local Text Query` con il testo `Ciao Unreal`. Collega `Completed` a `Print String` usando `Reply` e `Failed` a un altro `Print String` usando `Error`.
-4. Con Python in esecuzione, premi **Play**. La prova riesce quando compare `Ricevuto: Ciao Unreal`.
+1. Install Unreal Engine 5.8.4 from the Epic Games Launcher. On Windows, build with Visual Studio 2022 17.14, the **Game development with C++** workload, MSVC v143 14.44, and Windows SDK 10.0.22621.0 or later. [C++ setup for UE 5.8](https://dev.epicgames.com/documentation/en-us/unreal-engine/setting-up-visual-studio-development-environment-for-cplusplus-projects-in-unreal-engine?application_version=5.8)
+2. Open `VRProject/VRProject.uproject` and build the module if the editor prompts you.
+3. Open or create a level. In its Level Blueprint, connect `Event BeginPlay` to `Send Local Text Query` and set `Text` to `Hello Unreal`. Connect `Completed` to a `Print String` node using `Reply`. Connect `Failed` to another `Print String` node using `Error`.
+4. With the Python server running, press **Play**. The test passes when Unreal displays `Received: Hello Unreal`.
 
-## Requisiti della consegna
+## Course requirements
 
-Il prototipo del corso deve accettare richieste scritte in italiano o inglese. Una risposta può eseguire un'azione in Unreal, chiedere un chiarimento, rifiutare una richiesta fuori ambito o chiedere conferma. Il progetto finale richiede da 5 a 8 azioni e una valutazione con almeno 20 richieste, di cui almeno 5 fuori ambito.
+The course prototype must accept written requests in either Italian or English, as chosen by the team. In response, it can perform an action in Unreal, ask for clarification, decline an out-of-scope request, or ask for confirmation. The final project requires 5 to 8 actions and an evaluation with at least 20 requests, including at least 5 out-of-scope requests.
 
-La tutor propone la lista della spesa o le istruzioni di montaggio come possibili scenari. Suggerisce embedding e reranker per scegliere l'azione e un piccolo modello locale via Ollama per estrarre i parametri. Il tutorial usa Unreal 5.6 e mostra uno scambio HTTP analogo a quello di questa base. [Tutorial di Gaia Lorenzoni](https://github.com/Gaia96/talk_to_Unreal)
+The tutor suggests a shopping list or assembly instructions as possible scenarios. She recommends an embedding model and a reranker to select the action, and a small local model running through Ollama to extract the parameters. The tutorial uses Unreal 5.6 and demonstrates a similar HTTP exchange. [Gaia Lorenzoni's tutorial](https://github.com/Gaia96/talk_to_Unreal)
 
-VR e voce sono estensioni facoltative. Il passthrough del Quest è un'altra estensione proposta dalla tutor. Il corso richiede di dichiarare gli assistenti AI usati durante lo sviluppo. Per questa configurazione iniziale è stato usato Codex.
+VR and voice input are optional extensions. The tutor also suggests Quest passthrough. The course requires students to disclose which AI assistants they used during development. We used Codex for the initial setup.

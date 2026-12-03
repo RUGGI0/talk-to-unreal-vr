@@ -1,7 +1,7 @@
 {
   "FileVersion": 3,
-  "EngineAssociation": "5.6",
-  "Description": "Progetto Virtual Reality per il collegamento locale Unreal-Python.",
+  "EngineAssociation": "5.8",
+  "Description": "Virtual reality project with a local Unreal Engine to Python connection.",
   "Modules": [
     {
       "Name": "VRProject",

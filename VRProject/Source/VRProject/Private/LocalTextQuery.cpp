@@ -22,7 +22,7 @@ void ULocalTextQuery::Activate()
 {
     if (QueryText.IsEmpty())
     {
-        Fail(TEXT("Inserisci un testo."));
+        Fail(TEXT("Enter some text."));
         return;
     }
 
@@ -44,14 +44,14 @@ void ULocalTextQuery::Activate()
             bReceivedCompletion = true;
             if (!bConnected || !Response.IsValid())
             {
-                Fail(TEXT("Server Python non raggiungibile."));
+                Fail(TEXT("Could not reach the Python server."));
                 return;
             }
 
             const int32 Code = Response->GetResponseCode();
             if (!EHttpResponseCodes::IsOk(Code))
             {
-                Fail(FString::Printf(TEXT("Il server ha restituito HTTP %d."), Code));
+                Fail(FString::Printf(TEXT("The server returned HTTP %d."), Code));
                 return;
             }
 
@@ -64,7 +64,7 @@ void ULocalTextQuery::Activate()
                 || !Payload->TryGetStringField(TEXT("status"), Status)
                 || !Payload->TryGetStringField(TEXT("reply"), Reply))
             {
-                Fail(TEXT("Risposta JSON del server non valida."));
+                Fail(TEXT("The server returned an invalid JSON response."));
                 return;
             }
 
@@ -76,7 +76,7 @@ void ULocalTextQuery::Activate()
     if (!Request->ProcessRequest() && !bReceivedCompletion)
     {
         Request->OnProcessRequestComplete().Unbind();
-        Fail(TEXT("Impossibile avviare la richiesta HTTP."));
+        Fail(TEXT("Could not start the HTTP request."));
     }
 }
 
