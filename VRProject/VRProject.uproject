@@ -2,11 +2,20 @@
   "FileVersion": 3,
   "EngineAssociation": "5.8",
   "Description": "Virtual reality project with a local Unreal Engine to Python connection.",
+  "Plugins": [
+    { "Name": "OpenXR", "Enabled": true }
+  ],
   "Modules": [
     {
       "Name": "VRProject",
       "Type": "Runtime",
       "LoadingPhase": "Default"
+    },
+    {
+      "Name": "ManualPassthrough",
+      "Type": "Runtime",
+      "LoadingPhase": "PostConfigInit",
+      "PlatformAllowList": ["Win64", "Android"]
     }
   ]
 }
